@@ -1,0 +1,113 @@
+// ATM System Mini Project
+#include<iostream>
+using namespace std;
+
+class ATM
+{
+private:
+    int pin;
+    double balance;
+
+public:
+    
+    ATM()
+    {
+        pin = 1234;     
+        balance = 5000; 
+    }
+
+    void login()
+    {
+        int enteredPin;
+        cout << "Enter your PIN: ";
+        cin >> enteredPin;
+
+        if(enteredPin == pin)
+        {
+            menu();
+        }
+        else
+        {
+            cout << "Incorrect PIN!" << endl;
+        }
+    }
+
+    void menu()
+    {
+        int choice;
+
+        do
+        {
+            cout << "\n--- ATM MENU ---\n";
+            cout << "1. Check Balance\n";
+            cout << "2. Deposit Money\n";
+            cout << "3. Withdraw Money\n";
+            cout << "4. Exit\n";
+            cout << "Enter your choice: ";
+            cin >> choice;
+
+            switch(choice)
+            {
+                case 1:
+                    checkBalance();
+                    break;
+
+                case 2:
+                    deposit();
+                    break;
+
+                case 3:
+                    withdraw();
+                    break;
+
+                case 4:
+                    cout << "Thank you for using ATM!" << endl;
+                    break;
+
+                default:
+                    cout << "Invalid choice!" << endl;
+            }
+
+        } while(choice != 4);
+    }
+
+    void checkBalance()
+    {
+        cout << "Your Balance: " << balance << endl;
+    }
+
+    void deposit()
+    {
+        double amount;
+        cout << "Enter amount to deposit: ";
+        cin >> amount;
+
+        balance += amount;
+        cout << "Amount Deposited Successfully!" << endl;
+    }
+
+    void withdraw()
+    {
+        double amount;
+        cout << "Enter amount to withdraw: ";
+        cin >> amount;
+
+        if(amount <= balance)
+        {
+            balance -= amount;
+            cout << "Please collect your cash." << endl;
+        }
+        else
+        {
+            cout << "Insufficient Balance!" << endl;
+        }
+    }
+};
+
+int main()
+{
+    ATM obj;
+    obj.login();
+
+    return 0;
+}
